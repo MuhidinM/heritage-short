@@ -47,15 +47,16 @@ Every shot's reason is in `storyboard.json` (`shots[].reason`).
 
 ## User test 1: the radio cut
 
-Narration and placeholder music on a black screen, with English subtitles (`outputs/film/radio_cut.mp4`).
+Narration and placeholder music on a black screen, with English subtitles (`outputs/film/radio_cut.mp3` / `.mp4`), shared with 4 family members and friends (Amharic speakers; my primary audience). **Note on timing:** this test ran late, after the keyframes and the first public cut, not before the pictures as the brief suggests; my own listening (the author review above) did that job earlier.
 
 | Who (audience fit) | Where | What they said | What I will change |
 |---|---|---|---|
-| _person 1_ | | | |
-| _person 2_ | | | |
-| _person 3_ | | | |
+| Family/friend 1 | radio cut shared by message | "Voice is nice, just a bit slow." | Faster narration |
+| Family/friend 2 | radio cut shared by message | "Sounds good. Maybe a little too AI-ish in some parts." | Not fixable with this voice: a known limit of synthetic Amharic TTS (Addis AI Muaz). Disclosed, not hidden. Next time: record my own voice, with consent noted in ETHICS. |
+| Family/friend 3 | radio cut shared by message | "The pauses are weird sometimes." | Shorter, more even pauses |
+| Family/friend 4 | radio cut shared by message | "Not bad actually." | None |
 
-**Changes made to the storyboard because of this test:** _(link to the commit/diff)_
+**Changes made to the storyboard because of this test:** the same fix the YouTube viewer asked for: `voice.addis_speed` 0.9 → 1.0 and `voice.gap_s` 0.8 → 0.5 s (narration 67.3 → 61.8 s). Two of four listeners (slow, odd pauses) and one viewer ("sluggish conversation") pointed at the pacing, so it was the one change with agreement across both tests. Caveat: 4 family and friends lean positive, and "AI-ish" can't be measured; a blind test against a human narrator would.
 
 ## User test 2: the near-final cut
 
