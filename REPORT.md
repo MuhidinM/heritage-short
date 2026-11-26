@@ -3,7 +3,7 @@
 **Assignment 1, AI-Content Generation (Heritage Short)** · Repository: https://github.com/MuhidinM/heritage-short · Film: final 79 s cut in the repo at `outputs/film/` · public post (the 85 s cut viewers commented on): https://youtube.com/shorts/kQg8PvU8x6M
 
 ## 1. What I set out to make, and for whom
-An 80-second illustrated film about how guests came to our house when I was young, how we
+A 79-second illustrated film about how guests came to our house when I was young, how we
 treated them, and how it made everyone feel: the Ethiopian hospitality I grew up with. The
 coffee ceremony is only the occasion; the subject is the guests. The shoes at the door carry it
 visually: a full row when the guests arrive, and only our family's three pairs at the end.
@@ -18,9 +18,9 @@ stages: narration, keyframes, shots, music, assembly. Each stage caches by a has
 and logs every call to `runs.jsonl`. `python -m pipeline film` rebuilds the film.
 
 ## 2. What I learned from my audience
-**User test 1, radio cut** (voice and placeholder music only; 4 family members and friends, shared by message; run late, after the pictures): "Voice is nice, just a bit slow." · "Sounds good. Maybe a little too AI-ish in some parts." · "The pauses are weird sometimes." · "Not bad actually." Two of four pointed at pacing, which matched a YouTube viewer's "sluggish" comment, so the narration was sped up and the pauses shortened (below). "AI-ish" is the limit of a synthetic Amharic voice: next time I'd record my own.
+**User test 1, radio cut** (voice and placeholder music only; 4 family members and friends via WhatsApp and Telegram; run late, after the pictures): "Voice is nice, just a bit slow." · "Sounds good. Maybe a little too AI-ish in some parts." · "The pauses are weird sometimes." · "Not bad actually." Two of four pointed at pacing, which matched a YouTube viewer's "sluggish" comment, so the narration was sped up and the pauses shortened (below). "AI-ish" is the limit of a synthetic Amharic voice: next time I'd record my own.
 
-**User test 2, the published Short** (4 viewer comments on YouTube, 26 Nov): three named the intended feeling. One wrote "It took me back to the good old days", and another that it "gave me goosebumps and reminded me of my childhood". One found "the sluggish conversation" the only flaw, so I sped up the narration (speed 0.9 → 1.0, breath 0.8 → 0.5 s; film 85.2 → 79.4 s). One said the story was lovely but wished it were "made with your own hands", not AI. I didn't "fix" that: it's a fair objection. The film keeps its AI label, and if I made it again, the faces would be hand-drawn and AI would be used only for motion and assembly. Caveat: four self-selected friends and family commenting in public lean positive.
+**User test 2, the published Short** (4 viewer comments on YouTube, 26 Nov): two named the intended feeling and all four praised the story. One wrote "It took me back to the good old days", and another that it "gave me goosebumps and reminded me of my childhood". One found "the sluggish conversation" the only flaw, so I sped up the narration (speed 0.9 → 1.0, breath 0.8 → 0.5 s; film 85.2 → 79.4 s). One said the story was lovely but wished it were "made with your own hands", not AI. I didn't "fix" that: it's a fair objection. The film keeps its AI label, and if I made it again, the faces would be hand-drawn and AI would be used only for motion and assembly. Caveat: four self-selected friends and family commenting in public lean positive.
 
 **Author review, before the tests.** Listening and watching as the person whose memory this
 is changed the storyboard visibly (each change is a storyboard edit; the regenerated lines and shots are in `runs.jsonl`):
@@ -70,7 +70,7 @@ renderer fixed it (E09).
 
 ## 5. Ceiling work
 - **Open vs frontier motion (E05):** all ten shots animated with Gemini Omni (1.2 Flash, and 1.1 Flash while 1.2's per-model quota was spent); sub-pixel Ken Burns was the fallback until the quotas allowed the rest. Omni kept the illustrated style and the characters, about 60 s per clip. Its failures were specific: slow pull-backs invented off-frame space (shelves, a TV), and a fast laugh made the father's cup vanish. The fix that worked was a still camera, slow motion, and "every cup stays in its hand", which regenerated s07 cleanly. Wan 2.2 is wired but produced no clips (blocked). Caveat: one generation per shot, judged by me, so this shows feasibility, not a measured quality ranking.
-- **Voice choice (E03, E08):** Dawit vs Muaz on the same two lines, then speed probes through the API (speed 0.8 makes a line 28% longer; `stability` is silently ignored). Muaz was chosen by ear; the blind 3-person test is part of user test 1.
+- **Voice choice (E03, E08):** Dawit vs Muaz on the same two lines, then speed probes through the API (speed 0.8 makes a line 28% longer; `stability` is silently ignored). Muaz was chosen by ear, by me only; no blind test was run (low confidence, E03).
 - **Score (E06):** three Lyria candidates with Ethiopian instruments and a timed structure that follows the story.
 - **A reusable method:** the master-plate edit chain plus the continuity bible keeps a cast consistent across shots with no LoRA training.
 

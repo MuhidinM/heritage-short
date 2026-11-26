@@ -79,7 +79,8 @@
         "prompt": "very slow push in towards the open door, dust floating in the light",
         "provider": "manual",
         "kenburns": "zoom_in",
-        "seed": 2101
+        "seed": 2101,
+        "model": "gemini-omni-1.2-flash"
       },
       "narration": {
         "text": "ልጅ እያለሁ የቤታችን በር ፈጽሞ አይዘጋም።",
@@ -104,7 +105,8 @@
         "prompt": "smoke curls up and drifts out of the window, her hand fans gently, camera still",
         "provider": "manual",
         "kenburns": "pan_right",
-        "seed": 2102
+        "seed": 2102,
+        "model": "gemini-omni-1.1-flash"
       },
       "narration": {
         "text": "እናቴ ከሰል ስታቀጣጥል ጭሱ በመስኮት ይወጣል፤ ጎረቤቶችም እንደተጋበዙ ያውቃሉ።",
@@ -126,10 +128,11 @@
         "use_ref": "shoes_full"
       },
       "motion": {
-        "prompt": "slow tilt down to the row of shoes, afternoon light flickers gently",
+        "prompt": "camera still, the shoes stay fixed, afternoon light shifts gently, dust and grass move in a soft breeze",
         "provider": "manual",
         "kenburns": "zoom_in",
-        "seed": 2103
+        "seed": 2103,
+        "model": "gemini-omni-1.2-flash"
       },
       "narration": {
         "text": "ጫማቸውን በሩ ላይ አውልቀው ይገባሉ። የመጀመሪያው ስኒ ሳይቀዳ በሩ ጋ መርገጫ ቦታ አይገኝም ነበር።",
@@ -155,7 +158,8 @@
         "prompt": "the boy walks slowly forward across the rug holding the basket, the guests turn their heads towards him",
         "provider": "manual",
         "kenburns": "pan_left",
-        "seed": 2104
+        "seed": 2104,
+        "model": "gemini-omni-1.2-flash"
       },
       "narration": {
         "text": "እንግዶች ቀድመው ይቀመጣሉ። ፈንዲሻውን ለእያንዳንዳቸው አቀርባለሁ። ያ የኔ ሥራ ነው፤ በዚህም እኮራ ነበር።",
@@ -181,7 +185,8 @@
         "prompt": "coffee pours slowly into the cup, steam rises, guests gesture softly while talking in the background",
         "provider": "manual",
         "kenburns": "zoom_in",
-        "seed": 2105
+        "seed": 2105,
+        "model": "gemini-omni-1.1-flash"
       },
       "narration": {
         "text": "በአቦል ወሬው የዕለት ተዕለት ነው። የቁሳቁስ ዋጋ፣ ስለ ዝናብ፣ ማን እንደሚያገባ ያወራሉ።",
@@ -207,7 +212,8 @@
         "prompt": "the boy takes slow careful steps, the old man lifts his hands to receive the cup",
         "provider": "manual",
         "kenburns": "pan_right",
-        "seed": 2106
+        "seed": 2106,
+        "model": "gemini-omni-1.2-flash"
       },
       "narration": {
         "text": "በቶና እያንዳንዷን ስኒ በምንጣፉ ላይ አንድ በአንድ አደርሳለሁ፤ መጀመሪያ ታላላቆቻችንን አስተናግዳለሁ።",
@@ -230,10 +236,11 @@
         "provider": "manual"
       },
       "motion": {
-        "prompt": "people laugh and gesture gently, smoke drifts, very slow camera drift",
+        "prompt": "people laugh and gesture gently, every cup stays in its hand, nobody puts a cup down, no fast movements, camera completely still",
         "provider": "manual",
         "kenburns": "zoom_out",
-        "seed": 2107
+        "seed": 2107,
+        "model": "gemini-omni-1.2-flash"
       },
       "narration": {
         "text": "ማንም አይቸኩልም። በቤታችን እንግዳ ለረጅም ጊዜ እንግዳ ሆኖ አይቆይም።",
@@ -259,7 +266,8 @@
         "prompt": "his lips move silently, everyone sits still, the light slowly fades to evening, camera still",
         "provider": "manual",
         "kenburns": "zoom_in",
-        "seed": 2108
+        "seed": 2108,
+        "model": "gemini-omni-1.2-flash"
       },
       "narration": {
         "text": "በበረካ አባቴ በክፍሉ ላለው ሁሉ ዱዓ ያደርግ ነበር።",
@@ -284,7 +292,8 @@
         "prompt": "evening light shifts slowly, long shadows stretch, camera still",
         "provider": "manual",
         "kenburns": "zoom_out",
-        "seed": 2109
+        "seed": 2109,
+        "model": "gemini-omni-1.2-flash"
       },
       "narration": {
         "text": "ጫማዎቹ አንድ በአንድ ሄዱ። የኛ ቀሩ።",
@@ -310,7 +319,8 @@
         "prompt": "the mother rests her hand on the boy's shoulder, evening light glows through the door, slow push out",
         "provider": "manual",
         "kenburns": "zoom_out",
-        "seed": 2110
+        "seed": 2110,
+        "model": "gemini-omni-1.1-flash"
       },
       "narration": {
         "text": "በሩም ነገም እንዲመለሱ ክፍት ይተዋል። በራችን ዛሬም ክፍት ነው።",

@@ -9,7 +9,7 @@
    ▼               ▼         ▼              ▼               ▼
 narration       keyframes     shots          music          assemble
 Addis AI        manual:       manual: Omni   file: Lyria    FFmpeg: cut to narration,
-voice Muaz      Nano Banana   1.2 Flash      candidate /    duck score, subtitles,
+voice Muaz      Nano Banana   1.2/1.1 Flash  candidate /    duck score, subtitles,
 (Gemini, MMS    Pro edits of  kenburns:      placeholder    loudness, end card,
  optional)      refs/plate    sub-pixel      (radio cut)    16:9 + 9:16
                 use_ref /     wan: Kaggle
@@ -72,7 +72,7 @@ Wan shots that changed are batched into one Kaggle job.
 - **Validation first:** schema errors, unknown reference names, missing ref files and a planned length outside 60–90 s stop the run before any model is called.
 
 ## Logging
-Note: the `*-candidate` rows (generations done in the AI Studio playground) and two Wan rows were logged by hand afterwards; their times were observed, not measured. Earlier rows label sub-pixel Ken Burns renders as `ffmpeg-zoompan` and manual keyframes as "Gemini app"; both labels were wrong and are fixed in the code. Assembly is never cached: it reruns on every `film` (about 95 s) and re-cuts every shot from the cached clips.
+Note: the `*-candidate` rows (generations done in the AI Studio playground) and two Wan rows were logged by hand afterwards; their times were observed, not measured. Earlier rows label sub-pixel Ken Burns renders as `ffmpeg-zoompan`, manual keyframes as "Gemini app", and every manual shot as Omni 1.2 (s02, s05 and s10 were Omni 1.1); all three labels were wrong and are fixed in the code (`motion.model` per shot). Assembly is never cached: it reruns on every `film` (about 93 s) and re-cuts every shot from the cached clips.
 
 `runs.jsonl` gets one line per model call or cache hit: stage, shot, provider, model, params, seed,
 latency, cost, GPU minutes, status, error, output path. Keys never go in it.

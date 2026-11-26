@@ -47,16 +47,16 @@ Every shot's reason is in `storyboard.json` (`shots[].reason`).
 
 ## User test 1: the radio cut
 
-Narration and placeholder music on a black screen, with English subtitles (`outputs/film/radio_cut.mp3` / `.mp4`), shared with 4 family members and friends (Amharic speakers; my primary audience). **Note on timing:** this test ran late, after the keyframes and the first public cut, not before the pictures as the brief suggests; my own listening (the author review above) did that job earlier.
+Narration and placeholder music on a black screen, with English subtitles (`outputs/film/radio_cut.mp3` / `.mp4`), sent on WhatsApp and Telegram to 4 family members and friends (Amharic speakers; my primary audience). **Note on timing:** this test ran late, after the keyframes and the first public cut, not before the pictures as the brief suggests; my own listening (the author review above) did that job earlier.
 
 | Who (audience fit) | Where | What they said | What I will change |
 |---|---|---|---|
-| Family/friend 1 | radio cut shared by message | "Voice is nice, just a bit slow." | Faster narration |
-| Family/friend 2 | radio cut shared by message | "Sounds good. Maybe a little too AI-ish in some parts." | Not fixable with this voice: a known limit of synthetic Amharic TTS (Addis AI Muaz). Disclosed, not hidden. Next time: record my own voice, with consent noted in ETHICS. |
-| Family/friend 3 | radio cut shared by message | "The pauses are weird sometimes." | Shorter, more even pauses |
-| Family/friend 4 | radio cut shared by message | "Not bad actually." | None |
+| Family/friend 1 | radio cut sent on WhatsApp / Telegram | "Voice is nice, just a bit slow." | Faster narration |
+| Family/friend 2 | radio cut sent on WhatsApp / Telegram | "Sounds good. Maybe a little too AI-ish in some parts." | Not fixable with this voice: a known limit of synthetic Amharic TTS (Addis AI Muaz). Disclosed, not hidden. Next time: record my own voice, with consent noted in ETHICS. |
+| Family/friend 3 | radio cut sent on WhatsApp / Telegram | "The pauses are weird sometimes." | Shorter, more even pauses |
+| Family/friend 4 | radio cut sent on WhatsApp / Telegram | "Not bad actually." | None |
 
-**Changes made to the storyboard because of this test:** the same fix the YouTube viewer asked for: `voice.addis_speed` 0.9 → 1.0 and `voice.gap_s` 0.8 → 0.5 s (narration 67.3 → 61.8 s). Two of four listeners (slow, odd pauses) and one viewer ("sluggish conversation") pointed at the pacing, so it was the one change with agreement across both tests. Caveat: 4 family and friends lean positive, and "AI-ish" can't be measured; a blind test against a human narrator would.
+**What this test changed:** it confirmed the pacing fix already made after user test 2 (listeners heard the 81 s radio cut built at speed 0.9 / gap 0.8): `voice.addis_speed` 0.9 → 1.0 and `voice.gap_s` 0.8 → 0.5 s (narration 67.3 → 61.8 s). Two of four listeners (slow, odd pauses) and one viewer ("sluggish conversation") pointed at the pacing, so it was the one change with agreement across both tests. Caveat: 4 family and friends lean positive, and "AI-ish" can't be measured; a blind test against a human narrator would.
 
 ## User test 2: the near-final cut
 
@@ -64,11 +64,11 @@ Public YouTube Short (https://youtube.com/shorts/kQg8PvU8x6M), comments from vie
 
 | Who | Where | What they said | What I will change |
 |---|---|---|---|
-| @kenenimisbah | YouTube comment | "It's a really lovely story however I wish it was not made with ai!! I would have enjoyed it much more had it been made with your own hands" | The story landed; the AI itself was the objection. That is a disclosure and craft question, not a fix: the film keeps its AI label and end card, and the report reflects on it. Next time: hand-drawn keyframes for the faces, with AI only for motion and assembly. |
-| @abdulsemedmussema | YouTube comment | "It's very nice just the sluggish conversation... but everything else is topnotch" | Narration pacing: the voice speed (0.9) plus a 0.8 s gap per line reads as slow. Planned change below. |
-| @emu5350 | YouTube comment | "It took me back to the good old days❤" | None: this is the intended feeling (DESIGN: "that was our house too"). |
-| @biniyamfikru4464 | YouTube comment | "Very nice video. It gave me goosebumps and reminded me of my childhood." | None: the intended feeling again (memory, childhood). |
+| Viewer 1 | YouTube comment | "It's a really lovely story however I wish it was not made with ai!! I would have enjoyed it much more had it been made with your own hands" | The story landed; the AI itself was the objection. That is a disclosure and craft question, not a fix: the film keeps its AI label and end card, and the report reflects on it. Next time: hand-drawn keyframes for the faces, with AI only for motion and assembly. |
+| Viewer 2 | YouTube comment | "It's very nice just the sluggish conversation... but everything else is topnotch" | Narration pacing: the voice speed (0.9) plus a 0.8 s gap per line reads as slow. Changed: see below. |
+| Viewer 3 | YouTube comment | "It took me back to the good old days❤" | None: this is the intended feeling (DESIGN: "that was our house too"). |
+| Viewer 4 | YouTube comment | "Very nice video. It gave me goosebumps and reminded me of my childhood." | None: the intended feeling again (memory, childhood). |
 
-**What the four comments add up to:** 3 of 4 name the intended feeling (memory, childhood, "the good old days"); 1 of 4 found the narration slow; 1 of 4 objected to AI itself. Caveat: 4 people, self-selected friends and family commenting in public, so they lean positive; strangers might react differently.
+**What the four comments add up to:** 2 of 4 name the intended feeling (childhood, "the good old days"); all 4 praise the story; 1 of 4 found the narration slow; 1 of 4 objected to AI itself. Caveat: 4 people, self-selected friends and family commenting in public, so they lean positive; strangers might react differently.
 
 **Changes made because of this test:** the narration was sped up for the "sluggish conversation" comment: `voice.addis_speed` 0.9 → 1.0 and `voice.gap_s` (the breath after each line) 0.8 → 0.5 s in `storyboard.json`. Narration went from 67.3 s to 61.8 s and the film from 85.2 s to 79.4 s. The first regeneration made three lines *longer* (s09 went from 4.5 s to 8.2 s: repeated words), so those were regenerated until each was shorter than its old version (F16). The AI objection is answered in the report's reflection, not by a change to the film.

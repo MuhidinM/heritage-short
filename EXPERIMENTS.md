@@ -21,13 +21,13 @@ Format: hypothesis → change → result (with evidence) → decision. Target: a
 - **Hypothesis:** Dawit sounds warmer and more like someone remembering than Muaz.
 - **Change:** generated s01 and s07 with both voices:
   `ADDIS_VOICE_ID=am-dawit python -m pipeline narration --only s01 s07 --out outputs/compare/am-dawit` (and `am-muaz`).
-- **Result:** latency 6.6–7.1 s per line for both (runs.jsonl). _Blind listening, 3 people: which voice, and why._
-- **Decision:** Muaz. After listening to both, Muaz suited the narrator better (my judgement; blind test with 3 people still to do).
-- **Confidence:** low. Two lines per voice, one generation each, chosen by me (the author) by ear; latency was the same for both, so it did not decide anything. Would change if the blind test with 3 listeners in user test 1 prefers Dawit.
+- **Result:** latency 6.6–7.1 s per line for both (runs.jsonl).
+- **Decision:** Muaz, chosen by me by ear; no blind listener test was run.
+- **Confidence:** low. Two lines per voice, one generation each, chosen by me (the author) by ear; latency was the same for both, so it did not decide anything. Would change if a blind test (3+ listeners, same two lines) preferred Dawit; not done.
 
 ## E04. Keyframes: how many reference images, and which
 - **Hypothesis:** attaching every relevant reference sheet (character + room + props) gives the most consistent keyframes.
-- **Change:** first pass, all 10 shots on FLUX.2 klein 9B (Cloudflare) with 1–4 refs each; 9.2 s per image on average (`runs.jsonl`).
+- **Change:** first pass, all 10 shots on FLUX.2 klein 9B (Cloudflare) with 1–4 refs each; 9.4 s per image on average (18 calls, 169 s, `runs.jsonl`).
 - **Result:** style and room matched the refs well (s02, s07, s08, s10 good on the first try), but:
   - **s04** with refs boy + guests + room: the boy appeared **3 times**, copied from his character sheet, plus a hookah nobody asked for.
   - **s01** "no people": two men were added anyway. "EMPTY ... nobody in it, no figures" fixed it.
@@ -44,21 +44,21 @@ Format: hypothesis → change → result (with evidence) → decision. Target: a
 - **Decision:** keep the chained-edit method; small fixes are edits of the accepted image, never a fresh generation.
 - **Confidence:** medium-high. The room geometry is identical across s01–s10 in the contact sheet because every frame is an edit of the same plate, but "identical" was judged by me on one image per shot. Would change if user-test viewers notice differences.
 
-## E05. Motion: Ken Burns vs Gemini Omni 1.2 Flash (frontier) vs Wan 2.2 (open)
+## E05. Motion: Ken Burns vs Gemini Omni 1.2/1.1 Flash (frontier) vs Wan 2.2 (open)
 - **Hypothesis:** real generated motion makes the three key moments (popcorn s04, serving the elder s06, the dua s08) land better than a camera move over a still, and a frontier model keeps the illustrated style and characters.
 - **Change:** s04, s06, s08 animated from their keyframes in Gemini Omni 1.2 Flash (AI Studio playground, Google AI Pro): 16:9, 720p, 8 s, prompt "animate this exact image as the first frame ... no new people ... no speech, no music". The other 7 shots stay Ken Burns (sub-pixel, F12). Wan 2.2 on Kaggle was blocked first by no internet (F13), then by a GPU queue of more than an hour.
 - **Result:** 3 of 3 Omni clips accepted (s08 needed one restart after I stopped it by double-clicking Run), each about 60 s to generate (observed); 1280×720, 24 fps, 8.04 s. Style, clothes and room held; the actions read clearly (the boy hands the basket over, the elder takes the cup, everyone closes the dua with hands over faces). Drift: in s08 a tree and leaves appear outside the door. Sample: one clip per shot, one run each, judged by me only.
 - **Follow-up:** after I watched the cut and found most shots still felt static (no fire, no pour, nobody talking), I tried Omni on the remaining 7. s01 worked (smoke, dust in the light, a push towards the door; accepted). The Pro account's Omni quota then ran out after 5 clips in total, and a second Google account returned `Permission denied` for the same model. Quotas in AI Studio turned out to be **per model**: Lyria and Nano Banana Pro still worked after Omni 1.2 ran out, and **Gemini Omni 1.1 Flash** had its own quota. It gave 4 more accepted clips (s02 fanning the coals, s05 the pour and the talking guests, s07 laughter, s10 the ending) before `You've reached your rate limit` on s03. Two 1.1 clips drifted on their slow pull-back: s07 invented shelves and s10 invented a TV at the edge, so s10 was trimmed to the clean first 3.0 s (the assembly slows it up to 1.6× and holds the last frame). In s07 the father's cup also **vanished from his hand at about 1–2 s** as he laughed. Once Omni 1.2's quota refreshed, s07 was regenerated with every cup pinned to its hand ("nobody puts a cup down, nothing disappears"), "no fast movements" and a completely still camera; checking at 2 frames per second, the cup stays for all 8 s, and with no camera move nothing new is invented. s03 (the shoes) was then animated with the camera still and the shoes fixed; s09 hit the rate limit. Genie 4 needs a linked paid API key even on the Pro plan, and it is a live interactive world model rather than image-to-video.
 - **Lesson:** camera moves invite the model to invent off-frame space, and fast gestures make held objects disappear. Still camera + slow motion + "objects stay in hand" fixed both.
 - **Decision:** all 10 shots have generated motion (Omni 1.2: s01, s03, s04, s06, s07, s08, s09; Omni 1.1: s02, s05, s10). s09 was made after the quota reset the next time I checked. Sub-pixel Ken Burns stays in the pipeline as the fallback. Wan 2.2 stays wired (`kaggle/wan/`) as the open-model path; a Wan vs Omni blind preference test needs the Wan clips first.
-- **Confidence:** low as a quality ranking (one clip per shot, judged by me), high as a feasibility result (4/4 usable). The s08 tree drift has no known cause: the model invents background detail beyond the first frame. Would test with a prompt that describes the courtyard explicitly.
+- **Confidence:** low as a quality ranking (one clip per shot, judged by me), high as a feasibility result (10/10 shots usable; s07 regenerated once, s10 trimmed to 3.0 s). The s08 tree drift has no known cause: the model invents background detail beyond the first frame. Would test with a prompt that describes the courtyard explicitly.
 
 ## E06. Score: three Lyria candidates
 - **Hypothesis:** Ethiopian instruments named explicitly (krar, masinko, washint, kebero) plus a timed structure that follows the story (quiet start, warmth as guests arrive, a reverent drop for the dua, a soft end) give a score that fits the cut without editing to the beat.
 - **Change:** 3 prompts in Lyria 3 Pro Preview (AI Studio): v1 krar + masinko at 72 BPM; v2 washint flute + krar + kebero at 70 BPM; v3 low begena-like strings + krar + soft strings at 66 BPM. ACE-Step on Kaggle was not possible (GPU blocked, F13/F14).
 - **Result:** all three are instrumental and 88–91 s long (`inputs/music/`); v1 measured −14.3 dB mean, −0.1 dB peak. In the film the score is ducked under the narration (sidechain, ratio 12), and the final mix measures −13.5 LUFS.
-- **Decision:** v1 for now (krar and masinko are the most recognisably Ethiopian and closest to tizita). _Pending: choosing by ear and with listeners in user test 2; changing `music.file` re-mixes without regenerating anything else._ Caveat: one generation per prompt, no repeat runs, so the differences mix prompt effects with run-to-run randomness.
-- **Confidence:** low until listeners compare v1–v3 (user test 2). One generation per prompt, so prompt effects and run-to-run randomness are mixed.
+- **Decision:** v1 (krar and masinko are the most recognisably Ethiopian and closest to tizita), chosen by me by ear; no listener compared v1–v3. Changing `music.file` re-mixes without regenerating anything else. Caveat: one generation per prompt, so prompt effects and run-to-run randomness are mixed.
+- **Confidence:** low: one listener (me), one generation per prompt.
 
 ## E07. Narration endings: how to stop the voice cutting off
 - **Hypothesis:** the abrupt line endings come from the TTS, not the edit, and a text ending can fix them.
@@ -72,7 +72,7 @@ Format: hypothesis → change → result (with evidence) → decision. Target: a
 ## E08. Voice speed through the API
 - **Hypothesis:** the website's speed slider maps to an API setting.
 - **Change:** probed `voice_settings.speed` and `stability` on s01: base 3.68 s; speed 0.8 → 4.73 s (+28%); speed 20 → 4.05 s (looks clamped). `stability` came back in `meta.ignored_voice_settings`.
-- **Result:** speed is a multiplier; stability is ignored by the current Addis provider. 0.85 felt slow to the first listener, so 0.9 is used.
+- **Result:** speed is a multiplier; stability is ignored by the current Addis provider. 0.85 felt slow to me, so 0.9 was used until user test 2 (now 1.0, see below).
 - **Update after user test 2:** a viewer called the narration "sluggish", so speed went to 1.0 and the gap to 0.5 s: 67.3 s → 61.8 s of narration, film 85.2 s → 79.4 s. At speed 1.0, 3 of 10 lines came back longer than at 0.9 (s09 +83%), so speed alone does not predict length: the voice sometimes repeats or pauses. Those lines were regenerated (F16).
 - **Decision (original):** `voice.addis_speed = 0.9`. Effect on length: the film went from 89.3 s (at 0.85) to 85.2 s, back inside the 90 s limit with room to spare.
 - **Confidence:** medium that speed is a multiplier (3 probes in a consistent direction), low on the exact +28% (one sample per value; E07 shows the API varies run to run). Would refine by generating each speed 3× and averaging.
@@ -86,7 +86,8 @@ Format: hypothesis → change → result (with evidence) → decision. Target: a
 
 ## E10. Where the frontier models are reachable for free
 - **Hypothesis:** a Google AI Pro subscription gives the frontier image/video/music models for free somewhere.
-- **Result:** Gemini API key: image models `limit: 0` (F11). Gemini app: the same image-edit prompt was declined twice ("I'm having a hard time fulfilling your request"). AI Studio playground, signed in with the Pro account: Nano Banana Pro, Omni 1.2 Flash and Lyria all worked, until the Omni quota ran out after 5 clips; a second account got `Permission denied`.
-- **Decision:** the AI Studio playground for the frontier models through `manual` providers, with every prompt recorded. Caveat: the quotas are not published, so the "5 clips" limit is what I hit on one day, not a documented number.
+- **Change:** tried the same models through the free API key, the Gemini app, and the AI Studio playground.
+- **Result:** Gemini API key: image models `limit: 0` (F11). Gemini app: the same image-edit prompt was declined twice ("I'm having a hard time fulfilling your request"). AI Studio playground, signed in with the Pro account: Nano Banana Pro, Omni 1.2 Flash and Lyria all worked, until the Omni 1.2 quota ran out after 4 clips plus 1 aborted attempt (quotas turned out to be per model, E05); a second account got `Permission denied`.
+- **Decision:** the AI Studio playground for the frontier models through `manual` providers, with every prompt recorded. Caveat: the quotas are not published, so the "4 clips" limit is what I hit on one day, not a documented number.
 - **Confidence:** high for what happened on 26 Nov (each result is a direct error message or output), low for whether it still holds; quotas are unpublished and change.
 

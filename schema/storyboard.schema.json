@@ -319,6 +319,10 @@
             "seed": {
               "type": "integer",
               "minimum": 0
+            },
+            "model": {
+              "type": "string",
+              "description": "Which model made a manual clip (logged in runs.jsonl)."
             }
           }
         },

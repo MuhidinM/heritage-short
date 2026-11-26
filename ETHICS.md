@@ -31,6 +31,9 @@ consent record goes here before generation.
 No living artist's name is used in any prompt; the style is described by its qualities
 (hand-drawn, ink outlines, soft painterly colours).
 
+## Viewer comments
+User-test quotes come from public YouTube comments and messages from family and friends; they are quoted anonymously (Viewer 1–4, Family/friend 1–4).
+
 ## Private data
 No family names, addresses or photos are sent to any model. The free tiers of some providers
 may use inputs for training, so prompts contain only invented, general descriptions.

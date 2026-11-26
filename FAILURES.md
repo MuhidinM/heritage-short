@@ -57,13 +57,13 @@ What broke, what I tried, what fixed it.
 - **Workaround:** generate in the AI Studio playground on the Pro plan (the Gemini app declined the same request), using the exact prompts in `inputs/keyframes/NANO_PROMPTS.md`, and feed the results in through the `manual` provider.
 
 ## F12. Ken Burns clips shook
-- **What broke:** viewers said the film was nice but "shakes a lot". FFmpeg's `zoompan` filter snaps its crop window to whole pixels, so a slow 10% zoom over 7 s moves in visible one-pixel jumps (jitter), even after upscaling 2×.
+- **What broke:** watching the first cut, I found it "shakes a lot". FFmpeg's `zoompan` filter snaps its crop window to whole pixels, so a slow 10% zoom over 7 s moves in visible one-pixel jumps (jitter), even after upscaling 2×.
 - **Fixed:** `kenburns()` now renders each frame in Python: a fractional crop box resampled with a bicubic filter (`PIL.Image.transform(EXTENT)`), smoothstep easing at both ends, piped as raw frames to x264. The move was also reduced to 6%. All 10 clips rebuilt in 170 s.
 
 ## F13. Kaggle Wan 2.2 job: no internet inside the kernel
 - **What broke:** the kernel started on a T4 but every `pip install` failed with `Failed to resolve 'pypi.org'`. The kernel metadata showed `enable_internet: true`, yet the session had no DNS. Kaggle only grants internet to phone-verified accounts, and the Wan weights (Hugging Face) need it too. Status `kernelworkerstatus.error` after 14 min of pip retries.
 - **Tried:** added a 10-second internet check at the top of `kaggle/wan/wan_i2v.py`, so the job fails at once with a clear message instead of retrying pip for 14 minutes; retried once. The retry failed in 1 minute with `NO INTERNET in this Kaggle session ([Errno -3] Temporary failure in name resolution)`, which confirms it is the account setting, not a network blip.
-- **Fallback in place:** the film is complete with smooth Ken Burns motion (F12), which the brief accepts when video generation fails.
+- **Fallback at the time:** sub-pixel Ken Burns (F12); the final film later used Gemini Omni on all 10 shots (EXPERIMENTS E05).
 
 ## F14. A local network blip abandoned a running Kaggle job
 - **What broke:** after phone verification fixed F13, the job was pushed and queued, but one `kaggle kernels status` call from this machine timed out (`ConnectTimeoutError ... api.kaggle.com`), and the pipeline stopped waiting while the GPU job carried on.
@@ -72,7 +72,7 @@ What broke, what I tried, what fixed it.
 ## F15. Kaggle GPU queue longer than the time left
 - **What broke:** after phone verification fixed F13, the 4th Wan 2.2 push sat in `KernelWorkerStatus.QUEUED` for more than 76 minutes on deadline day (`outputs/kaggle_run4.log`). Kaggle shows no queue position, so the wait cannot be predicted.
 - **Cause:** shared free GPU capacity; likely high demand (many cohort members on the same deadline), not confirmed.
-- **Worked around:** Gemini Omni 1.2 Flash for the action shots and sub-pixel Ken Burns for the rest (EXPERIMENTS E05). I stopped the local waiter so a late Wan result could not overwrite accepted clips; `KAGGLE_RESUME=1 python -m pipeline shots` reattaches to it later.
+- **Worked around:** Gemini Omni (1.2 and 1.1 Flash) on all 10 shots (EXPERIMENTS E05); sub-pixel Ken Burns stays as the fallback. I stopped the local waiter so a late Wan result could not overwrite accepted clips; `KAGGLE_RESUME=1 python -m pipeline shots` reattaches to it later.
 
 ## F16. Forced regeneration returned the same bad take
 - **What broke:** after the speed-up, s02, s04 and s09 came back longer than before (s09: 4.5 s → 8.2 s, repeated words). `--force --only s09` returned byte-identical clips three times.

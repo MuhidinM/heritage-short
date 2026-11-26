@@ -174,7 +174,7 @@ def generate(board: dict[str, Any], shots: list[dict[str, Any]], *, provider: st
         dst = out / f"{shot['id']}.mp4"
         shutil.copy(src, dst)
         mark(dst, _hash(board, shot, "manual"), provider="manual", source=str(src.relative_to(ROOT)))
-        log_call("shots", "manual", "gemini-omni-1.2-flash (AI Studio playground)", shot=shot["id"],
+        log_call("shots", "manual", shot["motion"].get("model", "unknown") + " (AI Studio playground)", shot=shot["id"],
                  params={"source": str(src.relative_to(ROOT)), "prompt": shot["motion"]["prompt"][:120]},
                  cost_usd=0.0, output=str(dst.relative_to(ROOT)))
 
