@@ -59,10 +59,15 @@ Narration and placeholder music on a black screen, with English subtitles (`outp
 
 ## User test 2: the near-final cut
 
+Public YouTube Short (https://youtube.com/shorts/kQg8PvU8x6M), comments from viewers in my audience (Ethiopian family and friends), 26 Nov 2026.
+
 | Who | Where | What they said | What I will change |
 |---|---|---|---|
-| _person 1_ | | | |
-| _person 2_ | | | |
-| _person 3_ | | | |
+| @kenenimisbah | YouTube comment | "It's a really lovely story however I wish it was not made with ai!! I would have enjoyed it much more had it been made with your own hands" | The story landed; the AI itself was the objection. That is a disclosure and craft question, not a fix: the film keeps its AI label and end card, and the report reflects on it. Next time: hand-drawn keyframes for the faces, with AI only for motion and assembly. |
+| @abdulsemedmussema | YouTube comment | "It's very nice just the sluggish conversation... but everything else is topnotch" | Narration pacing: the voice speed (0.9) plus a 0.8 s gap per line reads as slow. Planned change below. |
+| @emu5350 | YouTube comment | "It took me back to the good old days❤" | None: this is the intended feeling (DESIGN: "that was our house too"). |
+| @biniyamfikru4464 | YouTube comment | "Very nice video. It gave me goosebumps and reminded me of my childhood." | None: the intended feeling again (memory, childhood). |
 
-**Changes made because of this test:**
+**What the four comments add up to:** 3 of 4 name the intended feeling (memory, childhood, "the good old days"); 1 of 4 found the narration slow; 1 of 4 objected to AI itself. Caveat: 4 people, self-selected friends and family commenting in public, so they lean positive; strangers might react differently.
+
+**Changes made because of this test:** the narration was sped up for the "sluggish conversation" comment: `voice.addis_speed` 0.9 → 1.0 and `voice.gap_s` (the breath after each line) 0.8 → 0.5 s in `storyboard.json`. Narration went from 67.3 s to 61.8 s and the film from 85.2 s to 79.4 s. The first regeneration made three lines *longer* (s09 went from 4.5 s to 8.2 s: repeated words), so those were regenerated until each was shorter than its old version (F16). The AI objection is answered in the report's reflection, not by a change to the film.

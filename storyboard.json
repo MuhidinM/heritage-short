@@ -39,9 +39,9 @@
     "addis_voice_id": "am-muaz",
     "gemini_voice": "Charon",
     "style_note": "a calm adult man remembering his childhood, warm and unhurried",
-    "addis_speed": 0.9,
+    "addis_speed": 1.0,
     "end_marker": "\n\n",
-    "gap_s": 0.8
+    "gap_s": 0.5
   },
   "music": {
     "provider": "file",

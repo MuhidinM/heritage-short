@@ -1,6 +1,6 @@
 # The Open Door
 
-An 85-second illustrated short about how guests came to our house when I was young, how we
+An 80-second illustrated short about how guests came to our house when I was young, how we
 treated them, and the Ethiopian hospitality I grew up with. Amharic narration, English
 subtitles, an original score, and a "Made with AI" end card. One file, `storyboard.json`,
 drives every stage of the pipeline that makes it.

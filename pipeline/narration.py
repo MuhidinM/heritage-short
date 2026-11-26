@@ -28,7 +28,7 @@ def _to_wav(src: Path, dst: Path) -> None:
          "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", str(dst)])
 
 
-def _addis(text: str, voice: dict[str, Any], dst: Path, shot_id: str) -> dict[str, Any]:
+def _addis(text: str, voice: dict[str, Any], dst: Path, shot_id: str, fresh: bool = False) -> dict[str, Any]:
     voice_id = os.environ.get("ADDIS_VOICE_ID") or voice.get("addis_voice_id", "am-muaz")
     # The end marker makes the voice finish the sentence instead of stopping on the last syllable (F07).
     spoken = text + voice.get("end_marker", "")
@@ -38,7 +38,8 @@ def _addis(text: str, voice: dict[str, Any], dst: Path, shot_id: str) -> dict[st
         "voice_id": voice_id,
         "language": "am",
         "output_format": "wav_44100",
-        "client_request_id": f"heritage-{shot_id}-{input_hash(spoken, voice_id, settings)}",
+        # Addis replays the same clip for a repeated request id (idempotency), so --force adds a nonce for a new take.
+        "client_request_id": f"heritage-{shot_id}-{input_hash(spoken, voice_id, settings)}" + (f"-{int(time.time())}" if fresh else ""),
     }
     if settings:
         body["voice_settings"] = settings  # only speed is applied; stability is ignored by the API
@@ -145,7 +146,7 @@ def generate(board: dict[str, Any], shots: list[dict[str, Any]], *, provider: st
         t0 = time.time()
         try:
             if provider == "addis":
-                info = _addis(text, voice, dst, shot["id"])
+                info = _addis(text, voice, dst, shot["id"], fresh=force)
             elif provider == "gemini":
                 info = _gemini(text, voice, dst)
             elif provider == "mms":

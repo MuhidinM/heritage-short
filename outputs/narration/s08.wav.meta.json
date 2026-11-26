@@ -1,6 +1,6 @@
 {
-  "input_hash": "ffe5218fa4ce55fc",
-  "created": "2026-11-26T11:45:03",
+  "input_hash": "df5a4cc0643edae6",
+  "created": "2026-11-26T21:43:14",
   "provider": "addis",
   "model": "addis-voices-2",
   "params": {
@@ -8,7 +8,7 @@
     "language": "am",
     "output_format": "wav_44100",
     "voice_settings": {
-      "speed": 0.9
+      "speed": 1.0
     },
     "end_marker": "\n\n"
   }

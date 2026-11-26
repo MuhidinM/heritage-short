@@ -73,3 +73,8 @@ What broke, what I tried, what fixed it.
 - **What broke:** after phone verification fixed F13, the 4th Wan 2.2 push sat in `KernelWorkerStatus.QUEUED` for more than 76 minutes on deadline day (`outputs/kaggle_run4.log`). Kaggle shows no queue position, so the wait cannot be predicted.
 - **Cause:** shared free GPU capacity; likely high demand (many cohort members on the same deadline), not confirmed.
 - **Worked around:** Gemini Omni 1.2 Flash for the action shots and sub-pixel Ken Burns for the rest (EXPERIMENTS E05). I stopped the local waiter so a late Wan result could not overwrite accepted clips; `KAGGLE_RESUME=1 python -m pipeline shots` reattaches to it later.
+
+## F16. Forced regeneration returned the same bad take
+- **What broke:** after the speed-up, s02, s04 and s09 came back longer than before (s09: 4.5 s → 8.2 s, repeated words). `--force --only s09` returned byte-identical clips three times.
+- **Cause:** Addis AI's `client_request_id` is an idempotency key; the pipeline built it from a hash of the text, voice and settings, so a forced rerun sent the same id and got the cached clip back (`meta.idempotent_replay`).
+- **Fixed:** `--force` now adds a timestamp nonce to the request id, so it gets a genuinely new take. s09 came back at 4.3 s on the first new try, s02 at 7.9 s on the first, and s04 at 7.8 s on the third (8.5 s and 9.3 s before it). Normal runs keep the stable id, so retries after a network error are still safe.

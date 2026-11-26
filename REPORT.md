@@ -3,7 +3,7 @@
 **Assignment 1, AI-Content Generation (Heritage Short)** · Repository: https://github.com/MuhidinM/heritage-short · Film: https://youtube.com/shorts/kQg8PvU8x6M
 
 ## 1. What I set out to make, and for whom
-An 85-second illustrated film about how guests came to our house when I was young, how we
+An 80-second illustrated film about how guests came to our house when I was young, how we
 treated them, and how it made everyone feel: the Ethiopian hospitality I grew up with. The
 coffee ceremony is only the occasion; the subject is the guests. The shoes at the door carry it
 visually: a full row when the guests arrive, and only our family's three pairs at the end.
@@ -21,7 +21,7 @@ and logs every call to `runs.jsonl`. `python -m pipeline film` rebuilds the film
 **User test 1, radio cut** (narration + placeholder music on black): _to fill in: who (3+),
 where, what they said, and what changed in the storyboard._
 
-**User test 2, near-final cut**: _to fill in: who (3+), what they said, and what changed._
+**User test 2, the published Short** (4 viewer comments on YouTube, 26 Nov): three named the intended feeling. One wrote "It took me back to the good old days", and another that it "gave me goosebumps and reminded me of my childhood". One found "the sluggish conversation" the only flaw, so I sped up the narration (speed 0.9 → 1.0, breath 0.8 → 0.5 s; film 85.2 → 79.4 s). One said the story was lovely but wished it were "made with your own hands", not AI. I didn't "fix" that: it's a fair objection. The film keeps its AI label, and if I made it again, the faces would be hand-drawn and AI would be used only for motion and assembly. Caveat: four self-selected friends and family commenting in public lean positive.
 
 **Author review, before the tests.** Listening and watching as the person whose memory this
 is changed the storyboard visibly (each change is a storyboard edit; the regenerated lines and shots are in `runs.jsonl`):

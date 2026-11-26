@@ -73,7 +73,8 @@ Format: hypothesis → change → result (with evidence) → decision. Target: a
 - **Hypothesis:** the website's speed slider maps to an API setting.
 - **Change:** probed `voice_settings.speed` and `stability` on s01: base 3.68 s; speed 0.8 → 4.73 s (+28%); speed 20 → 4.05 s (looks clamped). `stability` came back in `meta.ignored_voice_settings`.
 - **Result:** speed is a multiplier; stability is ignored by the current Addis provider. 0.85 felt slow to the first listener, so 0.9 is used.
-- **Decision:** `voice.addis_speed = 0.9`. Effect on length: the film went from 89.3 s (at 0.85) to 85.2 s, back inside the 90 s limit with room to spare.
+- **Update after user test 2:** a viewer called the narration "sluggish", so speed went to 1.0 and the gap to 0.5 s: 67.3 s → 61.8 s of narration, film 85.2 s → 79.4 s. At speed 1.0, 3 of 10 lines came back longer than at 0.9 (s09 +83%), so speed alone does not predict length: the voice sometimes repeats or pauses. Those lines were regenerated (F16).
+- **Decision (original):** `voice.addis_speed = 0.9`. Effect on length: the film went from 89.3 s (at 0.85) to 85.2 s, back inside the 90 s limit with room to spare.
 - **Confidence:** medium that speed is a multiplier (3 probes in a consistent direction), low on the exact +28% (one sample per value; E07 shows the API varies run to run). Would refine by generating each speed 3× and averaging.
 
 ## E09. Ken Burns: FFmpeg zoompan vs sub-pixel rendering
