@@ -33,7 +33,7 @@ cache hits (31), and only the assembly ran.
 | validate | `python -m pipeline validate` | JSON Schema plus cross-checks (missing refs, length 60–90 s) | errors before any model call |
 | narration | `python -m pipeline narration` | **Addis AI** voice Muaz, Amharic sent in Ge'ez script | `outputs/narration/<shot>.wav` |
 | keyframes | `python -m pipeline keyframes` | `manual`: **Nano Banana Pro** images, every interior an edit of one master plate (`refs/plate.jpg`); `use_ref`: a reference used as-is; `cloudflare`: FLUX.2 klein with refs | `outputs/keyframes/<shot>.png` |
-| shots | `python -m pipeline shots` | `manual`: **Gemini Omni 1.2/1.1 Flash** image-to-video (8 shots); `kenburns`: sub-pixel pan/zoom (s03, s09); `wan`: Wan 2.2 on Kaggle | `outputs/shots/<shot>.mp4` |
+| shots | `python -m pipeline shots` | `manual`: **Gemini Omni 1.2/1.1 Flash** image-to-video (9 shots); `kenburns`: sub-pixel pan/zoom (s09); `wan`: Wan 2.2 on Kaggle | `outputs/shots/<shot>.mp4` |
 | music | `python -m pipeline music` | `file`: chosen **Lyria 3 Pro** candidate in `inputs/music/`; `placeholder` for the radio cut | `outputs/music/score.wav` |
 | assemble | `python -m pipeline assemble` | FFmpeg: cut to narration, duck the score, burn subtitles, loudness −14 LUFS, end card, 16:9 + 9:16 | `outputs/film/` |
 | radio cut | `python -m pipeline radio` | narration + music on black (the first user test) | `outputs/film/radio_cut.mp4` |

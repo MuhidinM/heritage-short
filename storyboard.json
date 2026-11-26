@@ -127,7 +127,7 @@
       },
       "motion": {
         "prompt": "slow tilt down to the row of shoes, afternoon light flickers gently",
-        "provider": "kenburns",
+        "provider": "manual",
         "kenburns": "zoom_in",
         "seed": 2103
       },

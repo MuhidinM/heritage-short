@@ -21,7 +21,7 @@ consent record goes here before generation.
 |---|---|---|---|
 | Nano Banana (Gemini app) | First character/room/prop/shoe sheets in `refs/` | Google Generative AI terms | Personal/creative use; SynthID watermark kept |
 | Nano Banana Pro (`gemini-3-pro-image`, AI Studio, Google AI Pro) | Master plates and final keyframes | Google Generative AI terms | Personal/creative use; SynthID kept |
-| Gemini Omni 1.2 / 1.1 Flash (AI Studio, Google AI Pro) | Moving shots s01, s02, s04–s08, s10 | Google Generative AI terms | Personal/creative use; SynthID kept; native audio stripped (only my narration and the score are heard) |
+| Gemini Omni 1.2 / 1.1 Flash (AI Studio, Google AI Pro) | Moving shots s01–s08, s10 | Google Generative AI terms | Personal/creative use; SynthID kept; native audio stripped (only my narration and the score are heard) |
 | Lyria 3 Pro Preview (AI Studio, Google AI Pro) | The score (3 candidates, 1 used) | Google Generative AI terms | Personal/creative use; SynthID audio watermark kept |
 | FLUX.2 klein via Cloudflare Workers AI | First-pass keyframes (rejected, kept as evidence) | Cloudflare terms; BFL model licence | Not in the final film |
 | Wan 2.2 TI2V-5B | Open-model motion path (wired, blocked) | Apache 2.0 | Not in the final film |
