@@ -5,7 +5,7 @@ treated them, and the Ethiopian hospitality I grew up with. Amharic narration, E
 subtitles, an original score, and a "Made with AI" end card. One file, `storyboard.json`,
 drives every stage of the pipeline that makes it.
 
-**Watch:** `outputs/film/film_9x16.mp4` (vertical) · `outputs/film/film_16x9.mp4` (horizontal)
+**Watch:** https://youtube.com/shorts/kQg8PvU8x6M · `outputs/film/film_9x16.mp4` (vertical) · `outputs/film/film_16x9.mp4` (horizontal)
 
 ## Run it
 
