@@ -1,6 +1,6 @@
 # The Open Door: report
 
-**Assignment 1, AI-Content Generation (Heritage Short)** · Repository: https://github.com/MuhidinM/heritage-short · Film: https://youtube.com/shorts/kQg8PvU8x6M
+**Assignment 1, AI-Content Generation (Heritage Short)** · Repository: https://github.com/MuhidinM/heritage-short · Film: final 79 s cut in the repo at `outputs/film/` · public post (the 85 s cut viewers commented on): https://youtube.com/shorts/kQg8PvU8x6M
 
 ## 1. What I set out to make, and for whom
 An 80-second illustrated film about how guests came to our house when I was young, how we
