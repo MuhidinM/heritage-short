@@ -1,0 +1,18 @@
+storyboard ok: 'The Open Door', 10 shots, ~75s planned
+  sending ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10'] to Kaggle (Wan 2.2)
+  kaggle: muhidinmisbah/heritage-wan-shots has status "kernelworkerstatus.error" (1 min)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Projects\tenx\heritage-short\pipeline\__main__.py", line 58, in <module>
+    main()
+    ~~~~^^
+  File "D:\Projects\tenx\heritage-short\pipeline\__main__.py", line 51, in main
+    shots.generate(board, chosen, provider=args.provider if args.stage == "shots" else None, force=args.force)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\tenx\heritage-short\pipeline\shots.py", line 173, in generate
+    gpu = wan_on_kaggle(board, pending["wan"])
+  File "D:\Projects\tenx\heritage-short\pipeline\shots.py", line 139, in wan_on_kaggle
+    raise RuntimeError(f"Kaggle job failed; log in {res_dir}")
+RuntimeError: Kaggle job failed; log in D:\Projects\tenx\heritage-short\outputs\_kaggle\result
+exit 1

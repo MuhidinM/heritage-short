@@ -1,0 +1,85 @@
+{
+  "total_s": 85.16,
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0.0,
+      "duration": 6.331,
+      "narration_s": 5.131,
+      "subtitle": "When I was young, our door was never closed.",
+      "narration": "D:\\Projects\\tenx\\heritage-short\\outputs\\narration\\s01.wav"
+    },
+    {
+      "id": "s02",
+      "start": 6.331,
+      "duration": 9.702,
+      "narration_s": 8.502,
+      "subtitle": "When my mother lights the coals, the smoke drifts out the window, and the neighbours know they are welcome.",
+      "narration": "D:\\Projects\\tenx\\heritage-short\\outputs\\narration\\s02.wav"
+    },
+    {
+      "id": "s03",
+      "start": 16.033,
+      "duration": 9.882,
+      "narration_s": 8.682,
+      "subtitle": "They take off their shoes at the door and come in. Before the first cup was poured, there was no room left to step.",
+      "narration": "D:\\Projects\\tenx\\heritage-short\\outputs\\narration\\s03.wav"
+    },
+    {
+      "id": "s04",
+      "start": 25.915,
+      "duration": 9.472,
+      "narration_s": 8.272,
+      "subtitle": "Guests sit first. I bring the popcorn to each of them. That is my job, and I was proud of it.",
+      "narration": "D:\\Projects\\tenx\\heritage-short\\outputs\\narration\\s04.wav"
+    },
+    {
+      "id": "s05",
+      "start": 35.387,
+      "duration": 8.096,
+      "narration_s": 6.896,
+      "subtitle": "Over the first cup, abol, the talk is of everyday things: the price of goods, the rain, who is getting married.",
+      "narration": "D:\\Projects\\tenx\\heritage-short\\outputs\\narration\\s05.wav"
+    },
+    {
+      "id": "s06",
+      "start": 43.483,
+      "duration": 9.183,
+      "narration_s": 7.983,
+      "subtitle": "With the second cup, tona, I carry each sini across the rug, one by one, serving our elders first.",
+      "narration": "D:\\Projects\\tenx\\heritage-short\\outputs\\narration\\s06.wav"
+    },
+    {
+      "id": "s07",
+      "start": 52.665,
+      "duration": 7.489,
+      "narration_s": 6.289,
+      "subtitle": "Nobody is in a hurry. In our house, a guest does not stay a guest for long.",
+      "narration": "D:\\Projects\\tenx\\heritage-short\\outputs\\narration\\s07.wav"
+    },
+    {
+      "id": "s08",
+      "start": 60.155,
+      "duration": 8,
+      "narration_s": 5.75,
+      "subtitle": "With the third cup, baraka, my father would say a dua for everyone in the room.",
+      "narration": "D:\\Projects\\tenx\\heritage-short\\outputs\\narration\\s08.wav"
+    },
+    {
+      "id": "s09",
+      "start": 68.155,
+      "duration": 6,
+      "narration_s": 4.467,
+      "subtitle": "One by one, the shoes left. Ours stayed.",
+      "narration": "D:\\Projects\\tenx\\heritage-short\\outputs\\narration\\s09.wav"
+    },
+    {
+      "id": "s10",
+      "start": 74.155,
+      "duration": 7,
+      "narration_s": 5.348,
+      "subtitle": "And the door is left open, so they come back tomorrow. Our door is still open.",
+      "narration": "D:\\Projects\\tenx\\heritage-short\\outputs\\narration\\s10.wav"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# secrets
+.env
+kaggle.json
+access_token
+
+# local working notes
+NOTES.md
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# scratch and intermediates (rebuilt by the pipeline)
+outputs/_work/
+outputs/_kaggle/
+outputs/_smoke/
+*.addis.wav
+*.gemini.wav
+*.mms.wav
+refs/small/

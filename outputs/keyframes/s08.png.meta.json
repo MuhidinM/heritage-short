@@ -1,0 +1,9 @@
+{
+  "input_hash": "8073e457705f038d",
+  "created": "2026-11-26T13:08:05",
+  "provider": "manual",
+  "model": "manual (Nano Banana, Gemini app)",
+  "params": {
+    "source": "inputs\\keyframes\\s08.png"
+  }
+}

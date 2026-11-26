@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/heritage-short/storyboard.schema.json",
+  "title": "Heritage Short storyboard",
+  "description": "The contract between every pipeline stage. Each stage reads this file and writes only its own outputs.",
+  "type": "object",
+  "required": [
+    "version",
+    "title",
+    "language",
+    "style",
+    "output",
+    "references",
+    "voice",
+    "music",
+    "end_card",
+    "shots"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "object",
+      "required": [
+        "narration",
+        "subtitles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "narration": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}$"
+        },
+        "subtitles": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}$"
+        }
+      }
+    },
+    "style": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Appended to every keyframe prompt so all shots share one look."
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "fps",
+        "landscape",
+        "portrait",
+        "target_seconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fps": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 60
+        },
+        "landscape": {
+          "$ref": "#/$defs/size"
+        },
+        "portrait": {
+          "$ref": "#/$defs/size"
+        },
+        "target_seconds": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[min, max] film length including the end card. The brief asks for 60-90 s."
+        }
+      }
+    },
+    "references": {
+      "type": "object",
+      "description": "Name -> path of a reference image (character sheets, room, props).",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^refs/.+\\.(jpg|jpeg|png)$"
+      }
+    },
+    "voice": {
+      "type": "object",
+      "required": [
+        "provider"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "addis",
+            "gemini",
+            "mms"
+          ]
+        },
+        "addis_voice_id": {
+          "type": "string"
+        },
+        "gemini_voice": {
+          "type": "string"
+        },
+        "style_note": {
+          "type": "string"
+        },
+        "addis_speed": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5,
+          "description": "Addis AI voice_settings.speed multiplier (1.0 = normal). Stability is ignored by the API."
+        },
+        "end_marker": {
+          "type": "string",
+          "description": "Appended to every line so the voice finishes the sentence instead of stopping abruptly (FAILURES F07)."
+        },
+        "gap_s": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 3,
+          "description": "Silence after each line: the narrator's breath."
+        }
+      }
+    },
+    "music": {
+      "type": "object",
+      "required": [
+        "provider",
+        "prompt",
+        "duck_db"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "placeholder",
+            "file",
+            "kaggle"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 5
+        },
+        "file": {
+          "type": "string"
+        },
+        "bpm": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 200
+        },
+        "duck_db": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 30,
+          "description": "How far the score drops under narration."
+        },
+        "candidates": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "end_card": {
+      "type": "object",
+      "required": [
+        "lines",
+        "duration_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "duration_s": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 10
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/shot"
+      }
+    }
+  },
+  "$defs": {
+    "size": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 240
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "shot": {
+      "type": "object",
+      "required": [
+        "id",
+        "act",
+        "duration_s",
+        "reason",
+        "keyframe",
+        "motion",
+        "narration",
+        "music_cue"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^s[0-9]{2}$"
+        },
+        "act": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "duration_s": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 12
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Why this shot is in the film."
+        },
+        "keyframe": {
+          "type": "object",
+          "required": [
+            "prompt",
+            "refs",
+            "seed"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 20
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 4,
+              "uniqueItems": true
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "use_ref": {
+              "type": "string",
+              "description": "Use this reference image itself as the keyframe (cropped to 16:9) instead of generating one."
+            },
+            "provider": {
+              "enum": [
+                "cloudflare",
+                "manual"
+              ],
+              "description": "Per-shot override. manual = made in Nano Banana from inputs/keyframes/NANO_PROMPTS.md and saved to inputs/keyframes/<id>.jpg"
+            }
+          }
+        },
+        "motion": {
+          "type": "object",
+          "required": [
+            "prompt",
+            "provider"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 5
+            },
+            "provider": {
+              "enum": [
+                "wan",
+                "kenburns",
+                "manual"
+              ],
+              "description": "manual = clip made in Gemini Omni 1.2 Flash (AI Studio) from this keyframe, saved as inputs/shots/<id>.mp4"
+            },
+            "kenburns": {
+              "enum": [
+                "zoom_in",
+                "zoom_out",
+                "pan_left",
+                "pan_right"
+              ]
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "narration": {
+          "type": "object",
+          "required": [
+            "text",
+            "subtitle"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "Narration in the narration language, in its own script (Ge'ez for Amharic)."
+            },
+            "subtitle": {
+              "type": "string"
+            }
+          }
+        },
+        "music_cue": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

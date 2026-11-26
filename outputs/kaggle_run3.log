@@ -1,0 +1,24 @@
+storyboard ok: 'The Open Door', 10 shots, ~75s planned
+  sending ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10'] to Kaggle (Wan 2.2)
+  kaggle: muhidinmisbah/heritage-wan-shots has status "kernelworkerstatus.queued" (1 min)
+  kaggle: muhidinmisbah/heritage-wan-shots has status "kernelworkerstatus.queued" (2 min)
+  kaggle: muhidinmisbah/heritage-wan-shots has status "kernelworkerstatus.queued" (3 min)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Projects\tenx\heritage-short\pipeline\__main__.py", line 58, in <module>
+    main()
+    ~~~~^^
+  File "D:\Projects\tenx\heritage-short\pipeline\__main__.py", line 51, in main
+    shots.generate(board, chosen, provider=args.provider if args.stage == "shots" else None, force=args.force)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\tenx\heritage-short\pipeline\shots.py", line 173, in generate
+    gpu = wan_on_kaggle(board, pending["wan"])
+  File "D:\Projects\tenx\heritage-short\pipeline\shots.py", line 133, in wan_on_kaggle
+    status = _kaggle(["kernels", "status", k_slug]).lower()
+             ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\tenx\heritage-short\pipeline\shots.py", line 82, in _kaggle
+    raise RuntimeError(f"kaggle {' '.join(cmd[:3])} failed: {proc.stderr[-800:] or proc.stdout[-800:]}")
+RuntimeError: kaggle kernels status muhidinmisbah/heritage-wan-shots failed: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/GetKernelSessionStatus (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.kaggle.com', port=443) at 0x1947bdd1450>, 'Connection to api.kaggle.com timed out. (connect timeout=None)'))
+
+exit 1

@@ -1,0 +1,11 @@
+{
+  "input_hash": "0bd7e82a9ff75a96",
+  "created": "2026-11-26T10:11:04",
+  "provider": "addis",
+  "model": "addis-voices-2",
+  "params": {
+    "voice_id": "am-dawit",
+    "language": "am",
+    "output_format": "wav_44100"
+  }
+}

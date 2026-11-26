@@ -1,0 +1,322 @@
+{
+  "$schema": "schema/storyboard.schema.json",
+  "version": 1,
+  "title": "The Open Door",
+  "language": {
+    "narration": "am",
+    "subtitles": "en"
+  },
+  "style": "hand-drawn digital illustration, clean ink outlines, soft painterly colours, warm muted palette, gentle paper texture, soft afternoon window light, calm storybook mood, Ethiopian characters with dark brown skin, no text, no labels",
+  "output": {
+    "fps": 24,
+    "landscape": [
+      1280,
+      720
+    ],
+    "portrait": [
+      720,
+      1280
+    ],
+    "target_seconds": [
+      60,
+      90
+    ]
+  },
+  "references": {
+    "mother": "refs/woman.jpg",
+    "boy": "refs/boy.jpg",
+    "guests": "refs/guests.jpg",
+    "room_window": "refs/room_window.jpg",
+    "room_door": "refs/room_door.jpg",
+    "props": "refs/props.jpg",
+    "shoes_full": "refs/shoes_full.jpg",
+    "shoes_end": "refs/shoes_end.jpg",
+    "plate": "refs/plate.jpg",
+    "plate_seated": "refs/plate_seated.jpg"
+  },
+  "voice": {
+    "provider": "addis",
+    "addis_voice_id": "am-muaz",
+    "gemini_voice": "Charon",
+    "style_note": "a calm adult man remembering his childhood, warm and unhurried",
+    "addis_speed": 0.9,
+    "end_marker": "\n\n",
+    "gap_s": 0.8
+  },
+  "music": {
+    "provider": "file",
+    "prompt": "Lyria 3 Pro Preview (AI Studio): warm instrumental, solo krar tizita-style melody answered by masinko, light hand drum, ~72 BPM; quiet krar opening, warms as guests arrive, fullest in the middle, quiet reverent passage for the dua, final krar phrase. No vocals. Candidates v1-v3 in inputs/music/.",
+    "bpm": 72,
+    "duck_db": 12,
+    "candidates": 3,
+    "file": "score_lyria_v1.mp3"
+  },
+  "end_card": {
+    "lines": [
+      "The Open Door",
+      "በራችን ዛሬም ክፍት ነው። Our door is still open.",
+      "For my mother, and every guest who sat on our rug.",
+      "Made with AI"
+    ],
+    "duration_s": 4
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "act": 1,
+      "duration_s": 6,
+      "reason": "Opens on the door, the film's symbol: it is open, and the light comes in. Sets the memory and the place before any people appear.",
+      "keyframe": {
+        "prompt": "Master plate made in Nano Banana Pro (AI Studio): refs/room_window.jpg edited so the one front door stands open, cups made handleless, no people. See inputs/keyframes/NANO_PROMPTS.md step 0.",
+        "refs": [
+          "room_window",
+          "props"
+        ],
+        "seed": 1201,
+        "use_ref": "plate"
+      },
+      "motion": {
+        "prompt": "very slow push in towards the open door, dust floating in the light",
+        "provider": "manual",
+        "kenburns": "zoom_in",
+        "seed": 2101
+      },
+      "narration": {
+        "text": "ልጅ እያለሁ የቤታችን በር ፈጽሞ አይዘጋም።",
+        "subtitle": "When I was young, our door was never closed."
+      },
+      "music_cue": "score enters softly, single krar"
+    },
+    {
+      "id": "s02",
+      "act": 1,
+      "duration_s": 7,
+      "reason": "The mother starts the ceremony, and the smoke leaving the window is the invitation. Hospitality begins before anyone knocks.",
+      "keyframe": {
+        "prompt": "Edit of refs/plate_seated.jpg: the four others removed; the mother fans the coals with a straw fan, smoke drifting to the window. Exact prompts in inputs/keyframes/NANO_PROMPTS.md.",
+        "refs": [
+          "plate_seated"
+        ],
+        "seed": 1102,
+        "provider": "manual"
+      },
+      "motion": {
+        "prompt": "smoke curls up and drifts out of the window, her hand fans gently, camera still",
+        "provider": "kenburns",
+        "kenburns": "pan_right",
+        "seed": 2102
+      },
+      "narration": {
+        "text": "እናቴ ከሰል ስታቀጣጥል ጭሱ በመስኮት ይወጣል፤ ጎረቤቶችም እንደተጋበዙ ያውቃሉ።",
+        "subtitle": "When my mother lights the coals, the smoke drifts out the window, and the neighbours know they are welcome."
+      },
+      "music_cue": "masinko joins, still quiet"
+    },
+    {
+      "id": "s03",
+      "act": 1,
+      "duration_s": 7,
+      "reason": "The shoes outside the door are the visual measure of welcome. A full row means a full house.",
+      "keyframe": {
+        "prompt": "looking out through the open front door of an Ethiopian home, a neat row of six pairs of shoes just outside the threshold: brown leather sandals, worn grey sandals, orange flats, purple flats, red flats and small white child's shoes, warm afternoon light, no people",
+        "refs": [
+          "shoes_full"
+        ],
+        "seed": 1103,
+        "use_ref": "shoes_full"
+      },
+      "motion": {
+        "prompt": "slow tilt down to the row of shoes, afternoon light flickers gently",
+        "provider": "kenburns",
+        "kenburns": "zoom_in",
+        "seed": 2103
+      },
+      "narration": {
+        "text": "ጫማቸውን በሩ ላይ አውልቀው ይገባሉ። የመጀመሪያው ስኒ ሳይቀዳ በሩ ጋ መርገጫ ቦታ አይገኝም ነበር።",
+        "subtitle": "They take off their shoes at the door and come in. Before the first cup was poured, there was no room left to step."
+      },
+      "music_cue": "steady"
+    },
+    {
+      "id": "s04",
+      "act": 1,
+      "duration_s": 8,
+      "reason": "The boy's job shows the rule of the house: guests are served before anyone else. It is the narrator's own memory of pride.",
+      "keyframe": {
+        "prompt": "Edit of refs/plate_seated.jpg + boy sheet: the boy walks across the carpet towards the seated guests carrying a woven basket of popcorn. Exact prompts in inputs/keyframes/NANO_PROMPTS.md.",
+        "refs": [
+          "plate_seated",
+          "boy"
+        ],
+        "seed": 1304,
+        "provider": "manual"
+      },
+      "motion": {
+        "prompt": "the boy walks slowly forward across the rug holding the basket, the guests turn their heads towards him",
+        "provider": "manual",
+        "kenburns": "pan_left",
+        "seed": 2104
+      },
+      "narration": {
+        "text": "እንግዶች ቀድመው ይቀመጣሉ። ፈንዲሻውን ለእያንዳንዳቸው አቀርባለሁ። ያ የኔ ሥራ ነው፤ በዚህም እኮራ ነበር።",
+        "subtitle": "Guests sit first. I bring the popcorn to each of them. That is my job, and I was proud of it."
+      },
+      "music_cue": "light, a little playful"
+    },
+    {
+      "id": "s05",
+      "act": 2,
+      "duration_s": 7,
+      "reason": "The first cup and everyday talk: the guests are not entertained, they are simply part of the household.",
+      "keyframe": {
+        "prompt": "Edit of refs/plate_seated.jpg + boy sheet: the mother pours from the jebena (straw stopper, long neck) into a cup; the boy watches beside her. Exact prompts in inputs/keyframes/NANO_PROMPTS.md.",
+        "refs": [
+          "plate_seated",
+          "boy"
+        ],
+        "seed": 1305,
+        "provider": "manual"
+      },
+      "motion": {
+        "prompt": "coffee pours slowly into the cup, steam rises, guests gesture softly while talking in the background",
+        "provider": "kenburns",
+        "kenburns": "zoom_in",
+        "seed": 2105
+      },
+      "narration": {
+        "text": "በአቦል ወሬው የዕለት ተዕለት ነው። የቁሳቁስ ዋጋ፣ ስለ ዝናብ፣ ማን እንደሚያገባ ያወራሉ።",
+        "subtitle": "Over the first cup, abol, the talk is of everyday things: the price of goods, the rain, who is getting married."
+      },
+      "music_cue": "warm, full"
+    },
+    {
+      "id": "s06",
+      "act": 2,
+      "duration_s": 8,
+      "reason": "Respect for elders, made visible: the boy carries the second cup to the eldest guest first, holding the saucer flat.",
+      "keyframe": {
+        "prompt": "Edit of refs/plate_seated.jpg + boy sheet: the boy offers the old neighbour the first cup on a saucer; everyone stays seated on the majlis. Exact prompts in inputs/keyframes/NANO_PROMPTS.md.",
+        "refs": [
+          "plate_seated",
+          "boy"
+        ],
+        "seed": 1406,
+        "provider": "manual"
+      },
+      "motion": {
+        "prompt": "the boy takes slow careful steps, the old man lifts his hands to receive the cup",
+        "provider": "manual",
+        "kenburns": "pan_right",
+        "seed": 2106
+      },
+      "narration": {
+        "text": "በቶና እያንዳንዷን ስኒ በምንጣፉ ላይ አንድ በአንድ አደርሳለሁ፤ መጀመሪያ ታላላቆቻችንን አስተናግዳለሁ።",
+        "subtitle": "With the second cup, tona, I carry each sini across the rug, one by one, serving our elders first."
+      },
+      "music_cue": "tender"
+    },
+    {
+      "id": "s07",
+      "act": 2,
+      "duration_s": 7,
+      "reason": "The whole room together: the feeling the film is about, guests who no longer feel like guests.",
+      "keyframe": {
+        "prompt": "Edit of refs/plate_seated.jpg + boy sheet: all six laughing together, popcorn basket on the carpet, same seats and clothes. Exact prompts in inputs/keyframes/NANO_PROMPTS.md.",
+        "refs": [
+          "plate_seated",
+          "boy"
+        ],
+        "seed": 1107,
+        "provider": "manual"
+      },
+      "motion": {
+        "prompt": "people laugh and gesture gently, smoke drifts, very slow camera drift",
+        "provider": "kenburns",
+        "kenburns": "zoom_out",
+        "seed": 2107
+      },
+      "narration": {
+        "text": "ማንም አይቸኩልም። በቤታችን እንግዳ ለረጅም ጊዜ እንግዳ ሆኖ አይቆይም።",
+        "subtitle": "Nobody is in a hurry. In our house, a guest does not stay a guest for long."
+      },
+      "music_cue": "peak of the score"
+    },
+    {
+      "id": "s08",
+      "act": 3,
+      "duration_s": 8,
+      "reason": "The third cup is a blessing for everyone present, said by my father. The dua stays inaudible so the moment stays private.",
+      "keyframe": {
+        "prompt": "Edit of refs/plate_seated.jpg + boy sheet, then a second edit: the father leads the dua, all six with palms raised, golden evening light. Exact prompts in inputs/keyframes/NANO_PROMPTS.md.",
+        "refs": [
+          "plate_seated",
+          "boy"
+        ],
+        "seed": 1108,
+        "provider": "manual"
+      },
+      "motion": {
+        "prompt": "his lips move silently, everyone sits still, the light slowly fades to evening, camera still",
+        "provider": "manual",
+        "kenburns": "zoom_in",
+        "seed": 2108
+      },
+      "narration": {
+        "text": "በበረካ አባቴ በክፍሉ ላለው ሁሉ ዱዓ ያደርግ ነበር።",
+        "subtitle": "With the third cup, baraka, my father would say a dua for everyone in the room."
+      },
+      "music_cue": "music swells softly over the dua, no words heard"
+    },
+    {
+      "id": "s09",
+      "act": 3,
+      "duration_s": 6,
+      "reason": "The guests leave: the row of shoes shrinks until only the family's three pairs remain.",
+      "keyframe": {
+        "prompt": "the same open front door at golden evening, only three pairs of shoes left outside the threshold: brown leather sandals, red flats and small white child's shoes, long soft shadows, no people",
+        "refs": [
+          "shoes_end"
+        ],
+        "seed": 1109,
+        "use_ref": "shoes_end"
+      },
+      "motion": {
+        "prompt": "evening light shifts slowly, long shadows stretch, camera still",
+        "provider": "kenburns",
+        "kenburns": "zoom_out",
+        "seed": 2109
+      },
+      "narration": {
+        "text": "ጫማዎቹ አንድ በአንድ ሄዱ። የኛ ቀሩ።",
+        "subtitle": "One by one, the shoes left. Ours stayed."
+      },
+      "music_cue": "settling"
+    },
+    {
+      "id": "s10",
+      "act": 3,
+      "duration_s": 7,
+      "reason": "The ending: the door is left open for tomorrow's guests. Hospitality is a habit that continues, not a single afternoon.",
+      "keyframe": {
+        "prompt": "Edit of refs/plate_seated.jpg + boy sheet, then a second edit: guests gone, mother and boy look at the open door at sunset, father relaxed; jebena back on the stove. Exact prompts in inputs/keyframes/NANO_PROMPTS.md.",
+        "refs": [
+          "plate_seated",
+          "boy"
+        ],
+        "seed": 1110,
+        "provider": "manual"
+      },
+      "motion": {
+        "prompt": "the mother rests her hand on the boy's shoulder, evening light glows through the door, slow push out",
+        "provider": "kenburns",
+        "kenburns": "zoom_out",
+        "seed": 2110
+      },
+      "narration": {
+        "text": "በሩም ነገም እንዲመለሱ ክፍት ይተዋል። በራችን ዛሬም ክፍት ነው።",
+        "subtitle": "And the door is left open, so they come back tomorrow. Our door is still open."
+      },
+      "music_cue": "final krar phrase, fade"
+    }
+  ]
+}

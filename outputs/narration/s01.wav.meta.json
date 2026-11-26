@@ -1,0 +1,15 @@
+{
+  "input_hash": "32d6ee2f9dc26d27",
+  "created": "2026-11-26T11:44:11",
+  "provider": "addis",
+  "model": "addis-voices-2",
+  "params": {
+    "voice_id": "am-muaz",
+    "language": "am",
+    "output_format": "wav_44100",
+    "voice_settings": {
+      "speed": 0.9
+    },
+    "end_marker": "\n\n"
+  }
+}
