@@ -282,7 +282,7 @@
       },
       "motion": {
         "prompt": "evening light shifts slowly, long shadows stretch, camera still",
-        "provider": "kenburns",
+        "provider": "manual",
         "kenburns": "zoom_out",
         "seed": 2109
       },

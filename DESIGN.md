@@ -42,7 +42,7 @@ Every shot's reason is in `storyboard.json` (`shots[].reason`).
 | "That is the Ethiopia I grew up in" made that Ethiopia sound gone | script | removed; ending replaced with "በራችን ዛሬም ክፍት ነው። Our door is still open." (s10 + end card) |
 | The house, majlis, clothes and door kept changing | keyframes v1 | master-plate method + `refs/BIBLE.md` (E04, E04c) |
 | The video shook | film v1 | sub-pixel Ken Burns (E09) |
-| Most shots were still pictures (no fire, no pour, nobody talking) | film v2 | Omni motion on 9 of 10 shots (E05); s09 keeps a gentle pan |
+| Most shots were still pictures (no fire, no pour, nobody talking) | film v2 | Omni motion on all 10 shots (E05) |
 | In s07 the father's cup disappears from his hand as he laughs | film v3 | s07 regenerated with cups pinned and a still camera (E05) |
 
 ## User test 1: the radio cut
