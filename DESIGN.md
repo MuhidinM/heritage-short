@@ -42,7 +42,7 @@ Every shot's reason is in `storyboard.json` (`shots[].reason`).
 | "That is the Ethiopia I grew up in" made that Ethiopia sound gone | script | removed; ending replaced with "በራችን ዛሬም ክፍት ነው። Our door is still open." (s10 + end card) |
 | The house, majlis, clothes and door kept changing | keyframes v1 | master-plate method + `refs/BIBLE.md` (E04, E04c) |
 | The video shook | film v1 | sub-pixel Ken Burns (E09) |
-| Most shots were still pictures (no fire, no pour, nobody talking) | film v2 | Omni motion on s01, s04, s06, s08 (E05); the other shots wait on quota |
+| Most shots were still pictures (no fire, no pour, nobody talking) | film v2 | Omni motion on 8 of 10 shots (E05); the two shoe shots keep a gentle pan |
 
 ## User test 1: the radio cut
 

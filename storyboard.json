@@ -102,7 +102,7 @@
       },
       "motion": {
         "prompt": "smoke curls up and drifts out of the window, her hand fans gently, camera still",
-        "provider": "kenburns",
+        "provider": "manual",
         "kenburns": "pan_right",
         "seed": 2102
       },
@@ -179,7 +179,7 @@
       },
       "motion": {
         "prompt": "coffee pours slowly into the cup, steam rises, guests gesture softly while talking in the background",
-        "provider": "kenburns",
+        "provider": "manual",
         "kenburns": "zoom_in",
         "seed": 2105
       },
@@ -231,7 +231,7 @@
       },
       "motion": {
         "prompt": "people laugh and gesture gently, smoke drifts, very slow camera drift",
-        "provider": "kenburns",
+        "provider": "manual",
         "kenburns": "zoom_out",
         "seed": 2107
       },
@@ -308,7 +308,7 @@
       },
       "motion": {
         "prompt": "the mother rests her hand on the boy's shoulder, evening light glows through the door, slow push out",
-        "provider": "kenburns",
+        "provider": "manual",
         "kenburns": "zoom_out",
         "seed": 2110
       },

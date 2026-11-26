@@ -70,7 +70,7 @@ allows, and my first version shook, because FFmpeg's zoompan snaps to whole pixe
 renderer fixed it (E09).
 
 ## 5. Ceiling work
-- **Open vs frontier motion (E05):** four shots animated with Gemini Omni 1.2 Flash (the boy serving popcorn, serving the elder, the dua, the opening room), the rest with sub-pixel Ken Burns. Omni kept the illustrated style and the characters in 4 of 4 clips, about 60 s each, with one drift: a tree appeared outside the door in s08. Wan 2.2 is wired but produced no clips (blocked). Caveat: one generation per shot, judged by me, so this shows feasibility, not a measured quality ranking.
+- **Open vs frontier motion (E05):** eight shots animated with Gemini Omni (1.2 Flash for four, then 1.1 Flash once 1.2's per-model quota ran out), and the two shoe shots with sub-pixel Ken Burns. Omni kept the illustrated style and the characters in 8 of 8 clips, about 60 s each. The drift was at the edges of the frame: a tree outside the door in s08, and invented shelves and a TV during slow pull-backs in s07 and s10, which I trimmed away. Wan 2.2 is wired but produced no clips (blocked). Caveat: one generation per shot, judged by me, so this shows feasibility, not a measured quality ranking.
 - **Voice choice (E03, E08):** Dawit vs Muaz on the same two lines, then speed probes through the API (speed 0.8 makes a line 28% longer; `stability` is silently ignored). Muaz was chosen by ear; the blind 3-person test is part of user test 1.
 - **Score (E06):** three Lyria candidates with Ethiopian instruments and a timed structure that follows the story.
 - **A reusable method:** the master-plate edit chain plus the continuity bible keeps a cast consistent across shots with no LoRA training.
